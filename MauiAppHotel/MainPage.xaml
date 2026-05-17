@@ -1,43 +1,60 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="MauiAppHotel.MainPage">
+             x:Class="MauiAppHotel.MainPage"
+             BackgroundColor="#F4F7F8">
 
     <ScrollView>
-        <VerticalStackLayout Padding="30" Spacing="15">
+        <VerticalStackLayout Padding="30" Spacing="18">
 
             <Label Text="App Hotel"
-                   FontSize="32"
+                   FontSize="34"
                    FontAttributes="Bold"
+                   TextColor="#006D77"
                    HorizontalOptions="Center" />
 
             <Label Text="Sistema de Reserva"
                    FontSize="20"
+                   TextColor="#333333"
                    HorizontalOptions="Center" />
 
-            <Entry Placeholder="Nome do hóspede" />
+            <Frame CornerRadius="18"
+                   Padding="20"
+                   BackgroundColor="White"
+                   BorderColor="#006D77">
 
-            <DatePicker />
+                <VerticalStackLayout Spacing="15">
 
-            <Picker Title="Tipo de quarto">
-                <Picker.Items>
-                    <x:String>Simples</x:String>
-                    <x:String>Duplo</x:String>
-                    <x:String>Luxo</x:String>
-                </Picker.Items>
-            </Picker>
+                    <Label Text="Nome do hóspede:" />
+                    <Entry x:Name="txtNome"
+                           Placeholder="Digite seu nome" />
 
-            <Label Text="Quantidade de diárias:" />
+                    <Label Text="Data da reserva:" />
+                    <DatePicker x:Name="dtpReserva" />
 
-            <Stepper Minimum="1"
-                     Maximum="30"
-                     Increment="1" />
+                    <Label Text="Tipo de quarto:" />
+                    <Picker x:Name="pickerQuarto"
+                            Title="Selecione o quarto">
+                        <Picker.Items>
+                            <x:String>Simples</x:String>
+                            <x:String>Duplo</x:String>
+                            <x:String>Luxo</x:String>
+                        </Picker.Items>
+                    </Picker>
 
-            <Button Text="Sobre"
-                    Clicked="Button_Clicked"
-                    BackgroundColor="#008080"
-                    TextColor="White"
-                    CornerRadius="10" />
+                    <Label Text="Quantidade de diárias:" />
+                    <Stepper Minimum="1"
+                             Maximum="30"
+                             Increment="1" />
+
+                    <Button Text="Sobre"
+                            Clicked="Button_Clicked"
+                            BackgroundColor="#006D77"
+                            TextColor="White"
+                            CornerRadius="12" />
+
+                </VerticalStackLayout>
+            </Frame>
 
         </VerticalStackLayout>
     </ScrollView>
